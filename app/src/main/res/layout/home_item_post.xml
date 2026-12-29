@@ -1,0 +1,146 @@
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="10dp"
+    android:elevation="8dp"
+    android:background="@drawable/post_shape"
+    android:padding="16dp">
+
+    <!-- Profile -->
+    <de.hdodenhof.circleimageview.CircleImageView
+        android:id="@+id/ivProfile"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:src="@drawable/profile"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"/>
+
+    <!-- Name -->
+    <TextView
+        android:id="@+id/tvName"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Ankita Singh"
+        android:textStyle="bold"
+        android:textSize="16sp"
+        android:textColor="@color/black"
+        android:fontFamily="@font/ubuntu_bold"
+        android:maxLines="1"
+        android:ellipsize="end"
+        app:layout_constraintTop_toTopOf="@id/ivProfile"
+        app:layout_constraintStart_toEndOf="@id/ivProfile"
+        app:layout_constraintEnd_toStartOf="@id/ivMore"
+        android:layout_marginStart="8dp"/>
+
+    <!-- Time -->
+    <TextView
+        android:id="@+id/tvTime"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="45 mins ago"
+        android:textSize="12sp"
+        android:textColor="@android:color/darker_gray"
+        app:layout_constraintTop_toBottomOf="@id/tvName"
+        app:layout_constraintStart_toStartOf="@id/tvName"
+        app:layout_constraintEnd_toStartOf="@id/ivMore"/>
+
+    <!-- More -->
+    <ImageView
+        android:id="@+id/ivMore"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:padding="8dp"
+        android:src="@drawable/more"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        app:layout_constraintTop_toTopOf="@id/ivProfile"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <!-- Post Image -->
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/ivPost"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/post_profile"
+        android:layout_marginTop="10dp"
+        app:shapeAppearanceOverlay="@style/RoundedImage"
+        app:layout_constraintTop_toBottomOf="@id/ivProfile"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintDimensionRatio="1:1"/>
+
+    <!-- Caption -->
+    <TextView
+        android:id="@+id/tvCaption"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Lorem ipsum dolor sit amet..."
+        android:textSize="16sp"
+        android:textColor="@android:color/black"
+        android:layout_marginTop="8dp"
+        android:maxLines="3"
+        android:ellipsize="end"
+        app:layout_constraintTop_toBottomOf="@id/ivPost"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <!-- LIKE -->
+    <ImageView
+        android:id="@+id/ivLike"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:padding="12dp"
+        android:src="@drawable/like"
+        app:layout_constraintTop_toBottomOf="@id/tvCaption"
+        app:layout_constraintStart_toStartOf="parent"/>
+
+    <TextView
+        android:id="@+id/tvLikes"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="4K"
+        android:textStyle="bold"
+        android:textSize="14sp"
+        android:fontFamily="@font/ubuntu_bold"
+        android:layout_marginStart="4dp"
+        app:layout_constraintTop_toTopOf="@id/ivLike"
+        app:layout_constraintBottom_toBottomOf="@id/ivLike"
+        app:layout_constraintStart_toEndOf="@id/ivLike"/>
+
+    <!-- COMMENT -->
+    <ImageView
+        android:id="@+id/ivComment"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:padding="12dp"
+        android:src="@drawable/comment"
+        android:layout_marginStart="12dp"
+        app:layout_constraintTop_toTopOf="@id/ivLike"
+        app:layout_constraintStart_toEndOf="@id/tvLikes"/>
+
+    <TextView
+        android:id="@+id/tvComments"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="223"
+        android:textStyle="bold"
+        android:textSize="14sp"
+        android:fontFamily="@font/ubuntu_bold"
+        android:layout_marginStart="4dp"
+        app:layout_constraintTop_toTopOf="@id/ivComment"
+        app:layout_constraintBottom_toBottomOf="@id/ivComment"
+        app:layout_constraintStart_toEndOf="@id/ivComment"/>
+
+    <!-- BOOKMARK -->
+    <ImageView
+        android:id="@+id/ivBookmark"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:padding="12dp"
+        android:src="@drawable/save"
+        app:layout_constraintTop_toTopOf="@id/ivLike"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

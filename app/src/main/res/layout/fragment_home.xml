@@ -1,0 +1,64 @@
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:background="@color/white2"
+    android:layout_marginBottom="80dp"
+    android:layout_height="match_parent">
+
+    <!-- Title -->
+    <TextView
+        android:id="@+id/tvPixora"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Pixora"
+        android:textSize="40sp"
+        android:fontFamily="@font/ubuntu_bold"
+        android:textStyle="bold"
+        android:textColor="@color/black"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="20dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"/>
+
+    <!-- Message Icon -->
+    <ImageView
+        android:id="@+id/ivMessage"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:src="@drawable/messenger"
+        android:layout_marginEnd="20dp"
+        android:padding="8dp"
+        android:layout_marginTop="20dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <!-- Your Story -->
+
+    <!-- RecyclerView -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/storyRecycler"
+        android:layout_width="0dp"
+        android:layout_height="100dp"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginStart="20dp"
+        app:layout_constraintTop_toBottomOf="@+id/tvPixora"
+        tools:listitem="@layout/item_story" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/post_recyclerview"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="15dp"
+        android:layout_marginStart="20dp"
+        tools:itemCount="43"
+        tools:listitem="@layout/home_item_post"
+        android:layout_marginEnd="20dp"
+        app:layout_constraintTop_toBottomOf="@id/storyRecycler"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>
